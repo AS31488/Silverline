@@ -18,6 +18,12 @@ const jakarta = Plus_Jakarta_Sans({
   variable: '--font-sans',
 });
 
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#070708',
+};
+
 export const metadata = {
   title: 'SILVERLINE | Catskills Estate Winery & Listening Dining Room',
   description:
@@ -27,11 +33,11 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${cormorant.variable} ${jakarta.variable}`}>
-      <body className="film-grain min-h-screen flex flex-col bg-[#070708] text-zinc-100 antialiased selection:bg-zinc-200 selection:text-zinc-950">
+      <body className="film-grain min-h-dvh flex flex-col bg-[#070708] text-zinc-100 antialiased overflow-x-clip selection:bg-zinc-200 selection:text-zinc-950">
         <CartProvider>
           <Navbar />
           <CartDrawer />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 w-full overflow-x-clip">{children}</main>
           <Footer />
         </CartProvider>
       </body>

@@ -73,3 +73,18 @@
 .animate-slow-zoom {
   animation: slowZoom 24s ease-in-out infinite alternate;
 }
+
+/* Append to the bottom of silverline/src/app/globals.css */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (max-width: 639px) {
+  .menu-leader {
+    display: none;
+  }
+}

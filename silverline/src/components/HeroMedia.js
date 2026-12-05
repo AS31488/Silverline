@@ -21,8 +21,8 @@ const HERO_SCENES = [
   },
 ];
 
-// Set to '/hero-reel.mp4' after placing a video file in silverline/public/hero-reel.mp4
-const OPTIONAL_VIDEO_SRC = null;
+// Uses silverline/public/hero-reel.mp4 (set to null to switch back to the 3-photo reel)
+const OPTIONAL_VIDEO_SRC = '/hero-reel.mp4';
 
 export default function HeroMedia() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -48,9 +48,9 @@ export default function HeroMedia() {
             loop
             playsInline
             poster={HERO_SCENES[0].src}
-            className="w-full h-full object-cover opacity-50"
+            className="w-full h-full object-cover object-center opacity-85"
             style={{
-              filter: 'grayscale(100%) contrast(122%) brightness(80%)',
+              filter: 'grayscale(100%) contrast(118%) brightness(120%)',
             }}
           />
         ) : (
@@ -63,20 +63,20 @@ export default function HeroMedia() {
                 alt={scene.alt}
                 className={`absolute inset-0 w-full h-full object-cover transition-all duration-[2200ms] ease-out ${
                   isActive
-                    ? 'opacity-50 scale-105'
+                    ? 'opacity-70 scale-105'
                     : 'opacity-0 scale-100 pointer-events-none'
                 }`}
                 style={{
-                  filter: 'grayscale(100%) contrast(122%) brightness(78%)',
+                  filter: 'grayscale(100%) contrast(118%) brightness(105%)',
                 }}
               />
             );
           })
         )}
 
-        {/* Darkroom Vignette & Editorial Readability Scrim */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#070708]/85 via-[#070708]/45 to-[#070708]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_15%,#070708_92%)]" />
+        {/* Lighter Top/Bottom Fade for Readability Without Hiding the Pour */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#070708]/65 via-[#070708]/20 to-[#070708]/90" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_45%,#070708_100%)] opacity-65" />
       </div>
 
       {/* Subtle Scene Selector Controls (Hidden when using Video) */}

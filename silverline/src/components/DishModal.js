@@ -11,6 +11,7 @@ export default function DishModal({ dish, onClose }) {
 
   useEffect(() => {
     if (!dish) return;
+    document.body.style.overflow = 'hidden';
     setLoading(true);
     fetch(`/api/spoonacular/recipe/${dish.spoonacularId}`)
       .then((res) => res.json())
@@ -19,14 +20,24 @@ export default function DishModal({ dish, onClose }) {
         setLoading(false);
       })
       .catch(() => setLoading(false));
+
+    return () => {
+      document.body.style.overflow = '';
+    };
   }, [dish]);
 
   if (!dish) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-zinc-950 border border-zinc-800 max-w-2xl w-full overflow-hidden">
-        <div className="relative h-64 bg-zinc-900">
+    <div
+      className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+      onClick={onClose}
+    >
+      <div
+        className="bg-zinc-950 border-t sm:border border-zinc-800 max-w-2xl w-full max-h-[92dvh] overflow-y-auto"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="relative h-48 sm:h-64 bg-zinc-900">
           <img
             src={dish.image}
             alt={dish.title}
@@ -34,30 +45,30 @@ export default function DishModal({ dish, onClose }) {
           />
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 p-2 bg-zinc-950/90 border border-zinc-700 text-zinc-200 hover:text-white"
+            className="absolute top-3 right-3 p-2.5 bg-zinc-950/90 border border-zinc-700 text-zinc-200 hover:text-white min-h-[44px] min-w-[44px] flex items-center justify-center"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
           </button>
-          <div className="absolute bottom-4 left-4 bg-zinc-950/90 border border-zinc-800 px-3 py-1.5 flex items-center gap-2">
-            <Disc className="w-3.5 h-3.5 text-zinc-300" />
-            <span className="text-xs tracking-wider text-zinc-200">
+          <div className="absolute bottom-3 left-3 right-3 sm:right-auto bg-zinc-950/90 border border-zinc-800 px-3 py-1.5 flex items-center gap-2">
+            <Disc className="w-3.5 h-3.5 text-zinc-300 shrink-0" />
+            <span className="text-[11px] sm:text-xs tracking-wider text-zinc-200 truncate">
               {dish.song} — {dish.artist} ({dish.year})
             </span>
           </div>
         </div>
 
-        <div className="p-6 md:p-8 space-y-6">
-          <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="p-5 sm:p-8 space-y-5 sm:space-y-6">
+          <div className="flex items-start justify-between gap-4">
             <div>
-              <span className="text-[11px] uppercase tracking-[0.22em] text-zinc-500">
+              <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-zinc-500">
                 {dish.course} • {dish.calories} kcal
               </span>
-              <h3 className="font-serif-editorial text-3xl text-zinc-50 mt-1">
+              <h3 className="font-serif-editorial text-2xl sm:text-3xl text-zinc-50 mt-1 leading-tight">
                 {dish.title}
               </h3>
             </div>
-            <span className="font-serif-editorial text-2xl text-zinc-200">
+            <span className="font-serif-editorial text-xl sm:text-2xl text-zinc-200 shrink-0">
               ${dish.price}
             </span>
           </div>
@@ -66,11 +77,11 @@ export default function DishModal({ dish, onClose }) {
 
           {loading ? (
             <p className="text-xs uppercase tracking-widest text-zinc-500">
-              Loading Spoonacular culinary & nutrition data...
+              Loading Spoonacular culinary &amp; nutrition data...
             </p>
           ) : (
             details && (
-              <div className="grid md:grid-cols-2 gap-6 border-t border-zinc-800 pt-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 border-t border-zinc-800 pt-5">
                 <div>
                   <h4 className="text-xs uppercase tracking-[0.2em] text-zinc-400 mb-2">
                     Key Ingredients (Spoonacular)
@@ -122,10 +133,10 @@ export default function DishModal({ dish, onClose }) {
             )
           )}
 
-          <div className="flex justify-end gap-3 pt-2">
+          <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 pt-2">
             <button
               onClick={onClose}
-              className="px-5 py-2.5 border border-zinc-700 text-xs uppercase tracking-widest text-zinc-300 hover:border-zinc-400"
+              className="w-full sm:w-auto px-5 py-3 border border-zinc-700 text-xs uppercase tracking-widest text-zinc-300 hover:border-zinc-400"
             >
               Close
             </button>
@@ -139,7 +150,7 @@ export default function DishModal({ dish, onClose }) {
                 });
                 onClose();
               }}
-              className="px-6 py-2.5 bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-semibold uppercase tracking-[0.2em]"
+              className="w-full sm:w-auto px-6 py-3 bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-semibold uppercase tracking-[0.2em]"
             >
               Add to Tasting Order
             </button>
